@@ -75,7 +75,7 @@
     }
   },
   "permissions": [
-    { "action": "subagent", "resource": "slice-lead-*", "effect": "deny" },
+    { "action": "subagent", "resource": "slice-lead", "effect": "deny" },
     { "action": "shell", "resource": "git push *", "effect": "deny" },
     { "action": "shell", "resource": "gh stack push *", "effect": "deny" },
     { "action": "shell", "resource": "gh stack submit *", "effect": "deny" },
@@ -85,7 +85,7 @@
     "build": {
       "color": "#ffa9a0",
       "permissions": [
-        { "action": "subagent", "resource": "slice-lead-*", "effect": "allow" },
+        { "action": "subagent", "resource": "slice-lead", "effect": "allow" },
         { "action": "shell", "resource": "git push *", "effect": "allow" },
         { "action": "shell", "resource": "gh stack push *", "effect": "allow" },
         { "action": "shell", "resource": "gh stack submit *", "effect": "allow" },
@@ -107,10 +107,9 @@
         { "action": "edit", "resource": "*/.plans/*", "effect": "allow" }
       ]
     },
-    "slice-lead-light": {
-      "description": "Orchestrated-run slice lead for light slices",
+    "slice-lead": {
+      "description": "Implements, gets review for, and publishes an orchestrated-run slice",
       "mode": "subagent",
-      "model": "anthropic-preferred/claude-haiku-5-5#xhigh",
       "permissions": [
         { "action": "shell", "resource": "git push *", "effect": "allow" },
         { "action": "shell", "resource": "gh stack push *", "effect": "allow" },
@@ -118,50 +117,9 @@
         { "action": "question", "resource": "*", "effect": "deny" }
       ]
     },
-    "slice-lead-medium": {
-      "description": "Orchestrated-run slice lead for medium slices",
+    "reviewer": {
+      "description": "Reviews an orchestrated-run slice or stack without editing",
       "mode": "subagent",
-      "model": "anthropic-preferred/claude-sonnet-5-5#xhigh",
-      "permissions": [
-        { "action": "shell", "resource": "git push *", "effect": "allow" },
-        { "action": "shell", "resource": "gh stack push *", "effect": "allow" },
-        { "action": "shell", "resource": "gh stack submit *", "effect": "allow" },
-        { "action": "question", "resource": "*", "effect": "deny" }
-      ]
-    },
-    "slice-lead-heavy": {
-      "description": "Orchestrated-run slice lead for heavy slices",
-      "mode": "subagent",
-      "model": "anthropic-preferred/claude-opus-5-5#xhigh",
-      "permissions": [
-        { "action": "shell", "resource": "git push *", "effect": "allow" },
-        { "action": "shell", "resource": "gh stack push *", "effect": "allow" },
-        { "action": "shell", "resource": "gh stack submit *", "effect": "allow" },
-        { "action": "question", "resource": "*", "effect": "deny" }
-      ]
-    },
-    "correctness-reviewer": {
-      "description": "Orchestrated-run correctness reviewer for one slice",
-      "mode": "subagent",
-      "model": "openai/gpt-6.2-sol#xhigh",
-      "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "question", "resource": "*", "effect": "deny" }
-      ]
-    },
-    "design-reviewer": {
-      "description": "Orchestrated-run design reviewer for one slice",
-      "mode": "subagent",
-      "model": "anthropic-preferred/claude-opus-5-5#xhigh",
-      "permissions": [
-        { "action": "edit", "resource": "*", "effect": "deny" },
-        { "action": "question", "resource": "*", "effect": "deny" }
-      ]
-    },
-    "stack-reviewer": {
-      "description": "Orchestrated-run reviewer of the whole stack",
-      "mode": "subagent",
-      "model": "anthropic-preferred/claude-opus-5-5#xhigh",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "question", "resource": "*", "effect": "deny" }
@@ -187,12 +145,6 @@
     }
   },
   "commands": {
-    "swarm": {
-      "description": "Start an orchestrated run of a written plan",
-      "agent": "build",
-      "model": "anthropic-preferred-long-cache/claude-opus-5-5#xhigh",
-      "template": "Start an orchestrated run of the plan at $ARGUMENTS, following the orchestrated-delivery skill."
-    },
     "maintain": {
       "description": "Start a maintenance run of this codebase in maintenance mode",
       "agent": "maintenance",

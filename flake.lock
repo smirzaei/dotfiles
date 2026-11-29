@@ -3,11 +3,11 @@
     "agents": {
       "flake": false,
       "locked": {
-        "lastModified": 1795632137,
-        "narHash": "sha256-YPB4tH2quLhge+jV3s1P1sZ6t0eg0RvWb5yfQhYT0hI=",
+        "lastModified": 1795912156,
+        "narHash": "sha256-MMsVdzyzjrx7cebUyVL1N7ZM9IjlcSfWyqRCch3lMI4=",
         "ref": "refs/heads/master",
-        "rev": "d93b69b42837ec04ac77bf89730bff35fb66b418",
-        "revCount": 60,
+        "rev": "ae974c77967ff74e42384b432735315410ea2f26",
+        "revCount": 61,
         "type": "git",
         "url": "ssh://git@github.com/smirzaei/agents.git"
       },
