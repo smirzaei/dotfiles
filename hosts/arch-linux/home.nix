@@ -20,6 +20,7 @@
 
     home.username = "soroush";
     home.homeDirectory = "/home/soroush";
+    home.sessionPath = [ "$HOME/.local/bin" ];
 
     home.file.".agents".source = "${agents.outPath}/.agents";
 
